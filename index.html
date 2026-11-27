@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبتي | معرض الكتب</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f6f3ed;
+  --dark: #252c29;
+  --green: #536b58;
+  --gold: #b18b53;
+  --muted: #88877e;
+  --white: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--dark);
+  font-family: 'Cairo', sans-serif;
+}
+
+header {
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e0d5;
+}
+
+.logo {
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  color: var(--green);
+  font-weight: bold;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  margin-right: 25px;
+  font-size: 14px;
+}
+
+.hero {
+  padding: 100px 20px 75px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, #e9e5d8, transparent 70%);
+}
+
+.hero small {
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(40px, 6vw, 68px);
+  margin: 15px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 2;
+}
+
+.hero button {
+  margin-top: 25px;
+  background: var(--green);
+  color: white;
+  padding: 13px 35px;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.container {
+  width: 88%;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  margin: 65px 0 35px;
+}
+
+.section-title h2 {
+  font-family: 'Amiri', serif;
+  font-size: 36px;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.filters button {
+  background: transparent;
+  border: 1px solid #d9d4c8;
+  padding: 9px 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--dark);
+}
+
+.filters button.active,
+.filters button:hover {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.search {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto 50px;
+  padding: 14px 20px;
+  border: 1px solid #ddd7ca;
+  border-radius: 5px;
+  background: white;
+  outline: none;
+  font-family: inherit;
+}
+
+.bookshelf {
+  background: #e9e3d6;
+  padding: 35px 25px 0;
+  border-radius: 8px 8px 0 0;
+  min-height: 280px;
+  position: relative;
+}
+
+.books {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  min-height: 220px;
+}
+
+.book {
+  width: 135px;
+  height: 195px;
+  position: relative;
+  cursor: pointer;
+  transition: .35s;
+  box-shadow: 4px 5px 9px #0003;
+  transform-origin: bottom;
+  border-radius: 2px 5px 5px 2px;
+  overflow: hidden;
+}
+
+.book:hover {
+  transform: translateY(-15px) rotate(-2deg);
+  box-shadow: 7px 15px 15px #0003;
+}
+
+.cover {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 12px;
+  text-align: center;
+  color: white;
+  border: 3px double #ffffff66;
+  margin: 4px;
+  height: calc(100% - 8px);
+}
+
+.cover h3 {
+  font-family: 'Amiri', serif;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.cover small {
+  font-size: 10px;
+}
+
+.cover .symbol {
+  font-size: 30px;
+}
+
+.shelf {
+  height: 18px;
+  background: linear-gradient(#b99b72, #80603c);
+  margin: 0 -25px;
+  box-shadow: 0 7px 10px #0002;
+}
+
+.book-info {
+  text-align: center;
+  margin: 13px 0 0;
+  color: #655e52;
+  font-size: 12px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 65px 10px;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+}
+
+.feature-card {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 5px;
+  box-shadow: 0 5px 25px #00000008;
+}
+
+.feature-card .cover {
+  width: 135px;
+  height: 190px;
+  margin: auto auto 20px;
+}
+
+.feature-card h3 {
+  font-family: 'Amiri', serif;
+  font-size: 21px;
+}
+
+.feature-card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.contact {
+  margin-top: 100px;
+  background: #293b31;
+  color: white;
+  padding: 75px 20px;
+  text-align: center;
+}
+
+.contact h2 {
+  font-family: 'Amiri', serif;
+  font-size: 38px;
+}
+
+.contact p {
+  color: #c4c9c1;
+  margin: 15px 0 25px;
+}
+
+.contact a {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--gold);
+  color: white;
+  padding: 12px 35px;
+  border-radius: 4px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #151a17eF;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: var(--bg);
+  width: 100%;
+  max-width: 650px;
+  padding: 35px;
+  border-radius: 7px;
+  text-align: center;
+  position: relative;
+}
+
+.modal .cover {
+  width: 170px;
+  height: 245px;
+  margin: auto auto 20px;
+}
+
+.modal h2 {
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+}
+
+.modal p {
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 2;
+}
+
+.close {
+  position: absolute;
+  left: 18px;
+  top: 12px;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 18px 5%;
+  }
+
+  nav a {
+    margin-right: 8px;
+    font-size: 11px;
+  }
+
+  .container {
+    width: 94%;
+  }
+
+  .bookshelf {
+    padding: 25px 10px 0;
+  }
+
+  .shelf {
+    margin: 0 -10px;
+  }
+
+  .book {
+    width: 105px;
+    height: 155px;
+  }
+
+  .cover h3 {
+    font-size: 15px;
+  }
+
+  .modal-content {
+    padding: 30px 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">مكتبتي ✦</div>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#books">الكتب</a>
+    <a href="#contact">تواصل معي</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <small>عالم من المعرفة والجمال</small>
+  <h1>حكايات تُكتب.. وأغلفة تُخلّد</h1>
+  <p>
+    معرض إبداعي لأعمال تصميم الكتب والأغلفة والإخراج الفني
+    <br>
+    من الفكرة الأولى حتى النسخة المطبوعة.
+  </p>
+  <button onclick="document.querySelector('#books').scrollIntoView({behavior:'smooth'})">
+    اكتشف مكتبتي
+  </button>
+</section>
+
+<div class="container">
+
+  <div class="section-title">
+    <h2>✦ مختارات من أعمالي ✦</h2>
+    <p>مجموعة من الكتب التي أعتز بتصميمها</p>
+  </div>
+
+  <div class="featured" id="featured"></div>
+
+  <section id="books">
+    <div class="section-title">
+      <h2>رفوف المكتبة</h2>
+      <p>تصفّح الأعمال واكتشف تفاصيل كل كتاب</p>
+    </div>
+
+    <div class="filters">
+      <button class="active" onclick="filterBooks('الكل',this)">الكل</button>
+      <button onclick="filterBooks('رواية',this)">روايات</button>
+      <button onclick="filterBooks('فكر',this)">فكر وثقافة</button>
+      <button onclick="filterBooks('شعر',this)">شعر وأدب</button>
+    </div>
+
+    <input class="search" id="search"
+      placeholder="ابحث عن عنوان الكتاب أو المؤلف..."
+      oninput="renderBooks()">
+
+    <div class="bookshelf">
+      <div class="books" id="booksList"></div>
+      <div class="shelf"></div>
+    </div>
+  </section>
+
+</div>
+
+<section class="contact" id="contact">
+  <h2>هل لديك كتاب ينتظر النور؟</h2>
+  <p>دعنا نحول فكرتك إلى كتاب جميل يستحق أن يُقرأ.</p>
+  <a href="https://wa.me/97300000000" target="_blank">
+    تواصل عبر واتساب
+  </a>
+</section>
+
+<footer>
+  جميع الحقوق محفوظة © 2026 | مكتبتي
+</footer>
+
+<div class="modal" id="modal" onclick="closeModal(event)">
+  <div class="modal-content">
+    <button class="close" onclick="hideModal()">×</button>
+    <div id="modalCover"></div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalAuthor"></p>
+    <p id="modalDescription"></p>
+  </div>
+</div>
+
+<script>
+
+// أضف كتبك هنا
+const books = [
+  {
+    title: "رحلة إلى الذات",
+    author: "أحمد الكاتب",
+    category: "فكر",
+    color: "#405b4a",
+    symbol: "✦",
+    description: "كتاب يتناول رحلة الإنسان في اكتشاف ذاته وفهم الحياة."
+  },
+  {
+    title: "ظلال المساء",
+    author: "محمد الأديب",
+    category: "رواية",
+    color: "#754c45",
+    symbol: "☾",
+    description: "رواية أدبية تأخذ القارئ في رحلة مليئة بالأحداث."
+  },
+  {
+    title: "أوراق من الذاكرة",
+    author: "سالم العلي",
+    category: "شعر",
+    color: "#435d77",
+    symbol: "❋",
+    description: "مجموعة من النصوص الشعرية والخواطر الأدبية."
+  },
+  {
+    title: "فلسفة الحياة",
+    author: "علي الحكيم",
+    category: "فكر",
+    color: "#806b46",
+    symbol: "❖",
+    description: "تأملات في الفكر والمعرفة والإنسان."
+  },
+  {
+    title: "آخر الحكايات",
+    author: "يوسف الراوي",
+    category: "رواية",
+    color: "#55476a",
+    symbol: "✧",
+    description: "حكاية أدبية عن الذكريات والأمل والبدايات."
+  },
+  {
+    title: "قصائد الروح",
+    author: "خالد الشاعر",
+    category: "شعر",
+    color: "#8a594d",
+    symbol: "❀",
+    description: "قصائد مختارة تجمع بين الجمال والإحساس."
+  }
+];
+
+let currentCategory = "الكل";
+
+function createCover(book) {
+  return `
+    <div class="cover" style="background:${book.color}">
+      <small>مكتبة الإبداع</small>
+      <div class="symbol">${book.symbol}</div>
+      <h3>${book.title}</h3>
+      <small>${book.author}</small>
+    </div>
+  `;
+}
+
+function renderBooks() {
+  const list = document.getElementById("booksList");
+  const search = document.getElementById("search").value.toLowerCase();
+
+  const filtered = books.filter(book =>
+    (currentCategory === "الكل" || book.category === currentCategory) &&
+    (book.title.toLowerCase().includes(search) ||
+     book.author.toLowerCase().includes(search))
+  );
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">لا توجد كتب مطابقة لبحثك.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map((book) => `
+    <div>
+      <div class="book" onclick="showBook(${books.indexOf(book)})">
+        ${createCover(book)}
+      </div>
+      <div class="book-info">${book.title}</div>
+    </div>
+  `).join("");
+}
+
+function renderFeatured() {
+  document.getElementById("featured").innerHTML =
+    books.slice(0, 3).map(book => `
+      <div class="feature-card">
+        ${createCover(book)}
+        <h3>${book.title}</h3>
+        <p>${book.author}</p>
+        <p>${book.description}</p>
+      </div>
+    `).join("");
+}
+
+function filterBooks(category, button) {
+  currentCategory = category;
+
+  document.querySelectorAll(".filters button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+  renderBooks();
+}
+
+function showBook(index) {
+  const book = books[index];
+
+  document.getElementById("modalCover").innerHTML = createCover(book);
+  document.getElementById("modalTitle").textContent = book.title;
+  document.getElementById("modalAuthor").textContent = "المؤلف: " + book.author;
+  document.getElementById("modalDescription").textContent = book.description;
+
+  document.getElementById("modal").style.display = "flex";
+}
+
+function hideModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function closeModal(event) {
+  if (event.target.id === "modal") hideModal();
+}
+
+renderBooks();
+renderFeatured();
+
+</script>
+
+</body>
+</html>
